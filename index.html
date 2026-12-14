@@ -126,7 +126,7 @@ h1 em { font-style: italic; font-weight: 500; color: var(--rosa); }
 .sheet { position: fixed; inset: 0; z-index: 50; background: rgba(6,10,14,.72); backdrop-filter: blur(4px); display: flex; align-items: flex-end; justify-content: center; animation: fadein .3s; }
 @keyframes fadein { from { opacity: 0; } }
 .sheet-card {
-  width: 100%; max-width: 480px; max-height: 94vh; overflow-y: auto; overscroll-behavior: contain;
+  width: 100%; max-width: 480px; max-height: 94vh; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain;
   background: var(--creme); color: var(--tinta); border-radius: 24px 24px 0 0; padding: 22px 18px calc(28px + env(safe-area-inset-bottom));
   position: relative; animation: sobe .45s cubic-bezier(.2,1.1,.4,1);
 }
@@ -150,17 +150,48 @@ h1 em { font-style: italic; font-weight: 500; color: var(--rosa); }
 .instr { font-size: .85rem; opacity: .65; margin-top: 10px; text-align: center; }
 
 /* 15 · globo de neve */
-.globo-wrap { position: relative; width: 260px; height: 330px; margin-top: 4px; cursor: pointer; user-select: none; }
-.globo-wrap.sacode { animation: sacode .7s ease-in-out; }
-@keyframes sacode { 15% { transform: rotate(-9deg) translateX(-6px); } 35% { transform: rotate(8deg) translateX(6px); } 55% { transform: rotate(-6deg) translateX(-4px); } 75% { transform: rotate(4deg); } }
-.globo { position: absolute; left: 10px; top: 0; width: 240px; height: 240px; border-radius: 50%; overflow: hidden; background: url(fotos/n1.jpg) center 30%/cover; box-shadow: 0 0 0 3px rgba(255,255,255,.7), 0 14px 30px rgba(43,29,26,.25); }
-.globo::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 32% 26%, rgba(255,255,255,.75) 0 6%, rgba(255,255,255,.12) 18%, transparent 40%), radial-gradient(circle at 50% 50%, transparent 58%, rgba(190,225,255,.35) 72%, rgba(255,255,255,.55)); pointer-events: none; }
+.globo-cena { position: relative; width: 300px; height: 380px; margin-top: 4px; }
+.globo-cena .raios { position: absolute; left: 50%; top: 130px; width: 520px; height: 520px; margin: -260px 0 0 -260px; border-radius: 50%; pointer-events: none;
+  background: repeating-conic-gradient(from 0deg, rgba(246,214,140,.28) 0 10deg, transparent 10deg 20deg);
+  -webkit-mask: radial-gradient(circle, #000 18%, transparent 62%); mask: radial-gradient(circle, #000 18%, transparent 62%);
+  animation: rodaRaios 18s linear infinite; opacity: .55; transition: opacity .6s; }
+.globo-cena.festa .raios { opacity: 1; animation-duration: 5s; }
+@keyframes rodaRaios { to { transform: rotate(360deg); } }
+.globo-wrap { position: absolute; left: 20px; top: 0; width: 260px; height: 340px; cursor: pointer; user-select: none; animation: cai 1s cubic-bezier(.3,1.5,.5,1) both; transform-origin: 50% 90%; }
+@keyframes cai { 0% { transform: translateY(-260px) scale(.6); opacity: 0; } 60% { opacity: 1; } }
+.globo-wrap.ocioso { animation: balanca 2.6s ease-in-out infinite; }
+@keyframes balanca { 0%,100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg) translateY(-4px); } }
+.globo-wrap.sacode { animation: sacode .8s cubic-bezier(.3,1.4,.5,1); }
+@keyframes sacode {
+  0% { transform: scale(1); } 10% { transform: scale(1.12, .86) translateY(10px); } 22% { transform: scale(.9, 1.14) translateY(-34px) rotate(-12deg); }
+  38% { transform: scale(1.04, .97) translateY(-10px) rotate(12deg); } 54% { transform: rotate(-8deg); } 70% { transform: rotate(5deg) scale(1.03); } 85% { transform: rotate(-2deg); } 100% { transform: none; } }
+.globo { position: absolute; left: 10px; top: 0; width: 240px; height: 240px; border-radius: 50%; overflow: hidden; background: url(fotos/n5.jpg) center 35%/cover;
+  box-shadow: 0 0 0 4px rgba(255,255,255,.8), 0 0 0 8px rgba(246,214,140,.5), 0 18px 34px rgba(43,29,26,.3); transition: box-shadow .6s; }
+.globo-cena.festa .globo { animation: brilhaGlobo 1.2s ease-in-out infinite; }
+@keyframes brilhaGlobo { 50% { box-shadow: 0 0 0 4px #fff, 0 0 0 10px #f6d68c, 0 0 50px 18px rgba(246,214,140,.85); } }
+.globo::after { content: ''; position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle at 30% 24%, rgba(255,255,255,.85) 0 5%, rgba(255,255,255,.15) 16%, transparent 36%), radial-gradient(circle at 50% 50%, transparent 60%, rgba(190,225,255,.35) 74%, rgba(255,255,255,.6)); }
 .globo canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.globo-base { position: absolute; left: 22px; right: 22px; top: 214px; height: 100px; clip-path: polygon(8% 0, 92% 0, 100% 100%, 0 100%); background: linear-gradient(180deg, #c8323f, #7a1a28); border-radius: 8px; box-shadow: inset 0 6px 0 rgba(255,255,255,.15); }
-.globo-base::before { content: ''; position: absolute; left: 0; right: 0; top: 14px; height: 6px; background: var(--ouro); }
-.placa { position: absolute; left: 50%; top: 254px; transform: translateX(-50%); min-width: 170px; padding: 6px 12px; border-radius: 6px; text-align: center; background: linear-gradient(135deg, #f6d68c, #d89f3f); color: var(--vinho); font-family: 'Caveat', cursive; font-weight: 700; font-size: 1.35rem; line-height: 1.1; white-space: nowrap; box-shadow: 0 2px 0 rgba(0,0,0,.25); }
-.placa.troca { animation: placa .45s cubic-bezier(.3,1.6,.5,1); }
-@keyframes placa { from { transform: translateX(-50%) scale(1.6); opacity: 0; } }
+.globo-base { position: absolute; left: 22px; right: 22px; top: 216px; height: 104px; clip-path: polygon(8% 0, 92% 0, 100% 100%, 0 100%); border-radius: 8px;
+  background: linear-gradient(180deg, #d13a48, #7a1a28); box-shadow: inset 0 6px 0 rgba(255,255,255,.15); }
+.globo-base::before { content: ''; position: absolute; left: 0; right: 0; top: 14px; height: 6px; background: repeating-linear-gradient(90deg, var(--ouro) 0 10px, #fff3cf 10px 14px); animation: corre 1s linear infinite; }
+@keyframes corre { to { background-position: 14px 0; } }
+.globo-base i { position: absolute; top: 30px; width: 9px; height: 9px; border-radius: 50%; animation: pisca 1.2s infinite; }
+.globo-base i:nth-child(1) { left: 18px; background: #5ee0a0; color: #5ee0a0; } .globo-base i:nth-child(2) { right: 18px; background: #ffd45c; color: #ffd45c; animation-delay: .6s; }
+.enfeite { position: absolute; top: 262px; font-size: 34px; z-index: 2; animation: pula 1.4s ease-in-out infinite; }
+.enfeite.e1 { left: -6px; } .enfeite.e2 { right: -6px; animation-delay: .7s; }
+@keyframes pula { 50% { transform: translateY(-10px) rotate(-8deg); } }
+.placa { position: absolute; left: 50%; top: 258px; transform: translateX(-50%); min-width: 176px; max-width: 250px; padding: 6px 12px; border-radius: 6px; text-align: center; z-index: 3;
+  background: linear-gradient(135deg, #f6d68c, #d89f3f); color: var(--vinho); font-family: 'Caveat', cursive; font-weight: 700; font-size: 1.35rem; line-height: 1.1; box-shadow: 0 2px 0 rgba(0,0,0,.25); }
+.placa.troca { animation: placa .55s cubic-bezier(.3,1.8,.5,1); }
+@keyframes placa { 0% { transform: translateX(-50%) scale(.2) rotate(-12deg); opacity: 0; } }
+.brilho { position: absolute; pointer-events: none; font-size: 18px; animation: cintila 1.8s ease-in-out infinite; }
+@keyframes cintila { 0%,100% { transform: scale(.4) rotate(0); opacity: .2; } 50% { transform: scale(1.1) rotate(45deg); opacity: 1; } }
+.estouro { position: absolute; left: 150px; top: 120px; pointer-events: none; font-size: 24px; z-index: 5; animation: estoura 1.1s cubic-bezier(.2,.8,.4,1) forwards; }
+@keyframes estoura { 0% { transform: translate(-50%,-50%) scale(.3); opacity: 1; } 100% { transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) scale(1.2) rotate(var(--r)); opacity: 0; } }
+.contador-sacudida { display: flex; gap: 8px; justify-content: center; margin-top: 6px; }
+.contador-sacudida span { width: 12px; height: 12px; border-radius: 50%; background: #e3d3b4; transition: background .3s, transform .3s; }
+.contador-sacudida span.on { background: var(--vermelho); transform: scale(1.3); }
 /* 16 · biscoito */
 .biscoito { position: relative; width: 220px; height: 170px; margin: 10px auto 0; }
 .biscoito .meio { position: absolute; inset: 0; display: grid; place-items: center; font-size: 140px; line-height: 1; transition: transform .7s cubic-bezier(.3,1.4,.5,1), opacity .7s; cursor: pointer; user-select: none; }
@@ -501,62 +532,95 @@ h1 em { font-style: italic; font-weight: 500; color: var(--rosa); }
   const TIPOS = {
     // ---- 15: globo de neve ----
     globo(palco, d, fim) {
-      const w = el('div', 'globo-wrap', '<div class="globo"><canvas></canvas></div><div class="globo-base"></div><div class="placa">chacoalha ❄️</div>');
-      w.setAttribute('role', 'button'); w.setAttribute('aria-label', 'Chacoalhar o globo de neve');
-      palco.appendChild(w);
+      const cena = el('div', 'globo-cena', `<div class="raios"></div>
+        <div class="globo-wrap"><div class="globo"><canvas></canvas></div><div class="globo-base"><i></i><i></i></div><div class="placa">chacoalha! ❄️</div></div>
+        <span class="enfeite e1">🎄</span><span class="enfeite e2">🎁</span>`);
+      palco.appendChild(cena);
+      const pontos = el('div', 'contador-sacudida', '<span></span><span></span><span></span>'); palco.appendChild(pontos);
       const ins = el('p', 'instr', 'toca no globo (ou chacoalha o celular) 📱'); palco.appendChild(ins);
-      const placa = w.querySelector('.placa');
-      const cv = w.querySelector('canvas'), ctx = cv.getContext('2d');
-      const dpr = window.devicePixelRatio || 1, S = 240;
-      cv.width = S * dpr; cv.height = S * dpr; ctx.scale(dpr, dpr);
-      const R = S / 2;
-      const dentro = (x, y) => (x - R) ** 2 + (y - R) ** 2 < (R - 6) ** 2;
-      const chao = x => R + Math.sqrt(Math.max(0, (R - 8) ** 2 - (x - R) ** 2));
-      const flocos = Array.from({ length: 140 }, () => {
-        const x = 20 + Math.random() * (S - 40);
-        return { x, y: chao(x) - Math.random() * 6, vx: 0, vy: 0, r: Math.random() * 1.8 + 1.2 };
+      const w = cena.querySelector('.globo-wrap'), placa = cena.querySelector('.placa');
+      w.setAttribute('role', 'button'); w.setAttribute('aria-label', 'Chacoalhar o globo de neve');
+      setTimeout(() => w.classList.add('ocioso'), 1000);
+      // brilhinhos em volta
+      [[4, 30], [268, 50], [0, 170], [276, 190], [40, -6], [230, -2], [140, 236]].forEach(([x, y], i) => {
+        const b = el('span', 'brilho', '✨'); b.style.left = x + 'px'; b.style.top = y + 'px'; b.style.animationDelay = (i * .35) + 's'; cena.appendChild(b);
       });
-      let vivo = true;
+
+      // neve dentro do globo
+      const cv = cena.querySelector('canvas'), ctx = cv.getContext('2d');
+      const dpr = window.devicePixelRatio || 1, S = 240, R = S / 2;
+      cv.width = S * dpr; cv.height = S * dpr; ctx.scale(dpr, dpr);
+      const novo = (tipo, topo) => {
+        const a = Math.random() * Math.PI * 2, rr = Math.sqrt(Math.random()) * (R - 14);
+        return { x: R + Math.cos(a) * rr, y: topo ? R - Math.sqrt(Math.random()) * (R - 14) : R + Math.sin(a) * rr, vx: 0, vy: Math.random() * .5,
+                 r: tipo === 'neve' ? Math.random() * 2 + 1.3 : tipo === 'ouro' ? Math.random() * 1.6 + 1 : 9 + Math.random() * 5,
+                 tipo, giro: Math.random() * 6, fase: Math.random() * 6 };
+      };
+      const parts = [...Array.from({ length: 110 }, () => novo('neve')), ...Array.from({ length: 40 }, () => novo('ouro')), ...Array.from({ length: 8 }, () => novo('coracao'))];
+      let vivo = true, agito = 0;
       fecharHooks.push(() => { vivo = false; removeEventListener('devicemotion', mexeu); });
-      (function loop() {
+      (function loop(t) {
         if (!vivo) return;
-        ctx.clearRect(0, 0, S, S); ctx.fillStyle = '#fff';
-        flocos.forEach(f => {
-          f.vy = Math.min(f.vy + 0.025, 0.9); f.vx *= 0.97; f.vx += (Math.random() - .5) * 0.06;
-          f.x += f.vx; f.y += f.vy;
-          const c = chao(f.x);
-          if (f.y > c) { f.y = c; f.vy = 0; f.vx *= 0.5; }
-          if (!dentro(f.x, f.y) && f.y < R) { f.x += (R - f.x) * 0.05; f.y += (R - f.y) * 0.05; f.vx *= -0.5; }
-          f.x = Math.min(S - 12, Math.max(12, f.x));
-          ctx.globalAlpha = .9; ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill();
+        ctx.clearRect(0, 0, S, S);
+        agito *= 0.97;
+        parts.forEach(p => {
+          const queda = p.tipo === 'coracao' ? .35 : p.tipo === 'ouro' ? .45 : .55;
+          p.vy += (queda - p.vy) * 0.02; p.vx += (Math.random() - .5) * (0.08 + agito * .5); p.vx *= .97;
+          p.x += p.vx + Math.sin((t || 0) / 900 + p.fase) * .15; p.y += p.vy; p.giro += .03 + agito * .1;
+          const dx = p.x - R, dy = p.y - R, dist = Math.hypot(dx, dy);
+          if (dist > R - 10) {
+            if (dy > 0 && agito < .05) { Object.assign(p, novo(p.tipo, true)); p.y = 14 + Math.random() * 20; }
+            else { p.x = R + dx / dist * (R - 11); p.y = R + dy / dist * (R - 11); p.vx *= -.6; p.vy *= -.6; }
+          }
+          if (p.tipo === 'neve') { ctx.globalAlpha = .92; ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill(); }
+          else if (p.tipo === 'ouro') { ctx.globalAlpha = .5 + .5 * Math.abs(Math.sin(p.giro * 2)); ctx.fillStyle = '#ffd86b';
+            ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.giro); ctx.fillRect(-p.r, -p.r / 2, p.r * 2, p.r); ctx.restore(); }
+          else { ctx.globalAlpha = .9; ctx.fillStyle = '#ff6f91'; ctx.font = `${p.r * 1.6}px sans-serif`; ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(Math.sin(p.giro) * .5); ctx.fillText('♥', -p.r * .55, p.r * .55); ctx.restore(); }
         });
+        ctx.globalAlpha = 1;
         requestAnimationFrame(loop);
       })();
+
+      const estoura = (qtd, emojis) => {
+        for (let i = 0; i < qtd; i++) {
+          const e = el('span', 'estouro', emojis[i % emojis.length]);
+          const a = Math.random() * Math.PI * 2, dist = 110 + Math.random() * 90;
+          e.style.setProperty('--x', Math.cos(a) * dist + 'px'); e.style.setProperty('--y', Math.sin(a) * dist + 'px');
+          e.style.setProperty('--r', (Math.random() * 360 - 180) + 'deg'); e.style.animationDelay = Math.random() * .15 + 's';
+          cena.appendChild(e); setTimeout(() => e.remove(), 1400);
+        }
+      };
 
       const frases = ['meu amor,', 'minha vida,', 'minha privada entupida 🚽'];
       let n = 0, ultimo = 0, pediu = false;
       function sacode() {
-        const agora = Date.now(); if (agora - ultimo < 900) return; ultimo = agora;
-        w.classList.remove('sacode'); void w.offsetWidth; w.classList.add('sacode');
-        if (navigator.vibrate) navigator.vibrate([30, 40, 30]);
-        flocos.forEach(f => { f.vy = -(2 + Math.random() * 4.5); f.vx = (Math.random() - .5) * 5; });
-        if (n < frases.length) {
-          placa.textContent = frases[n++]; placa.classList.remove('troca'); void placa.offsetWidth; placa.classList.add('troca');
-          if (n === 1) ins.textContent = 'de novo! 👀';
-          if (n === 2) ins.textContent = 'mais uma vez…';
-          if (n === frases.length) {
-            ins.remove();
-            setTimeout(() => {
-              placa.textContent = 'a mulher mais linda do mundo'; placa.classList.remove('troca'); void placa.offsetWidth; placa.classList.add('troca');
-              fim('<span class="grande-txt">Bom dia, meu amor 💗</span>Começou! São 11 portinhas, uma por dia, até o Natal. Cada uma com uma bobeirinha pra te fazer sorrir, e algumas com surpresas de verdade. Volta amanhã!');
-            }, 1800);
-          }
+        const agora = Date.now(); if (agora - ultimo < 850) return; ultimo = agora;
+        w.classList.remove('ocioso', 'sacode'); void w.offsetWidth; w.classList.add('sacode');
+        setTimeout(() => { if (!w.classList.contains('sacode')) return; w.classList.remove('sacode'); w.classList.add('ocioso'); }, 820);
+        if (navigator.vibrate) navigator.vibrate([40, 30, 40]);
+        agito = 1;
+        parts.forEach(p => { p.vy = -(2.5 + Math.random() * 5); p.vx = (Math.random() - .5) * 7; });
+        if (n >= frases.length) { estoura(10, ['❄️', '✨', '💗']); return; }
+        placa.textContent = frases[n]; placa.classList.remove('troca'); void placa.offsetWidth; placa.classList.add('troca');
+        pontos.children[n].classList.add('on');
+        n++;
+        estoura(n === 3 ? 18 : 12, n === 3 ? ['🚽', '😂', '💗', '✨'] : ['❄️', '✨', '💗', '⭐']);
+        if (n === 1) ins.textContent = 'de novo, mais forte! 👀';
+        if (n === 2) ins.textContent = 'só mais uma vez…';
+        if (n === 3) {
+          ins.textContent = 'peraí… 😳';
+          setTimeout(() => {
+            ins.remove(); pontos.remove();
+            cena.classList.add('festa');
+            placa.textContent = 'a mulher mais linda do mundo 💗'; placa.classList.remove('troca'); void placa.offsetWidth; placa.classList.add('troca');
+            estoura(26, ['💗', '❤️', '💖', '✨', '❄️']);
+            fim('<span class="grande-txt">Bom dia, meu amor 💗</span>Começou! São 11 portinhas, uma por dia, até o Natal. Cada uma com uma bobeirinha pra te fazer sorrir, e algumas com surpresas de verdade. Pode continuar chacoalhando o globo à vontade. Volta amanhã!');
+          }, 1900);
         }
       }
       function mexeu(e) {
         const a = e.accelerationIncludingGravity; if (!a) return;
-        const m = Math.abs(a.x || 0) + Math.abs(a.y || 0) + Math.abs(a.z || 0);
-        if (m > 32) sacode();
+        if (Math.abs(a.x || 0) + Math.abs(a.y || 0) + Math.abs(a.z || 0) > 32) sacode();
       }
       w.addEventListener('click', () => {
         if (!pediu && window.DeviceMotionEvent) {
