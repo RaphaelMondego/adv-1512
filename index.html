@@ -429,7 +429,7 @@ h1 em { font-style: italic; font-weight: 500; color: var(--rosa); }
     18: { sem: 'sexta', icone: '🍽️', estilo: 'p4', titulo: 'Mesa pra dois', sub: 'O chef preparou algo especial. Levanta a tampa.', tipo: 'reserva',
           gesto: 'Hoje a gente se vê! Escolhe o restaurante ou o cinema que você quer conhecer. Hoje à noite é por minha conta.' },
     19: { sem: 'sábado', icone: '🧸', estilo: 'p5', titulo: 'Pega-pelúcia', sub: 'Usa as setinhas pra mexer a garra e aperta PEGAR. As fichas são infinitas, mas a máquina é marrenta.', tipo: 'garra', larga: true,
-          gesto: 'Esse ursinho existe de verdade 🧸 Ele chega hoje, nas minhas mãos, junto com um abraço bem demorado.' },
+          gesto: 'Hoje a gente se vê! Abraço bem demorado garantido. (Pelúcia? Isso eu não posso confirmar… 🤐)' },
     20: { sem: 'domingo', icone: '🔮', estilo: 'p3', titulo: 'Luizóscopo', sub: 'O único horóscopo do mundo feito só pra você.', tipo: 'astros' },
     21: { sem: 'segunda', icone: '🎟️', estilo: 'p1', titulo: 'Raspadinha', sub: 'Raspa com o dedo. Toda raspadinha aqui é premiada.', tipo: 'raspa',
           gesto: 'Vale qualquer coisa. Você escolhe o quê e quando, e eu cumpro. Sem prazo de validade.' },
@@ -810,7 +810,7 @@ h1 em { font-style: italic; font-weight: 500; color: var(--rosa); }
         pega.textContent = ''; vidro.appendChild(vai); await wait(30); vai.style.bottom = '-70px';
         await wait(700); vai.remove(); ins.remove(); ctl.remove();
         palco.appendChild(el('div', 'ganhou', '<b>🧸</b><span>Você ganhou um ursinho!</span>'));
-        fim('<span class="grande-txt">Um ursinho fofo pra você 💗</span>E ele não é só de mentirinha…');
+        fim('<span class="grande-txt">Um ursinho fofo pra você 💗</span>Por enquanto ele mora aqui dentro da tela…<br>Será que um dia ele sai daqui? 👀🧸');
       });
     },
 
