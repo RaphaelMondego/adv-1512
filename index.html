@@ -428,7 +428,7 @@ h1 em { font-style: italic; font-weight: 500; color: var(--rosa); }
     17: { sem: 'quinta', icone: '🧾', estilo: 'p1', titulo: 'Sua nota fiscal', sub: 'Fiz as contas de tudo que você me entrega. Aperta pra imprimir.', tipo: 'nota' },
     18: { sem: 'sexta', icone: '🍽️', estilo: 'p4', titulo: 'Mesa pra dois', sub: 'O chef preparou algo especial. Levanta a tampa.', tipo: 'reserva',
           gesto: 'Hoje a gente se vê! Escolhe o restaurante ou o cinema que você quer conhecer. Hoje à noite é por minha conta.' },
-    19: { sem: 'sábado', icone: '🧸', estilo: 'p5', titulo: 'Pega-pelúcia', sub: 'Usa as setinhas pra mexer a garra e aperta PEGAR. As fichas são infinitas, mas a máquina é marrenta.', tipo: 'garra', larga: true,
+    19: { sem: 'sábado', icone: '🧸', estilo: 'p5', titulo: 'Pega-pelúcia', sub: 'O prêmio de hoje é o ursinho de lacinho 🧸🎀. Usa as setinhas pra levar a garra até ele e aperta PEGAR.', tipo: 'garra', larga: true,
           gesto: 'Hoje a gente se vê! Abraço bem demorado garantido. (Pelúcia? Isso eu não posso confirmar… 🤐)' },
     20: { sem: 'domingo', icone: '🔮', estilo: 'p3', titulo: 'Luizóscopo', sub: 'O único horóscopo do mundo feito só pra você.', tipo: 'astros' },
     21: { sem: 'segunda', icone: '🎟️', estilo: 'p1', titulo: 'Raspadinha', sub: 'Raspa com o dedo. Toda raspadinha aqui é premiada.', tipo: 'raspa',
@@ -741,7 +741,7 @@ h1 em { font-style: italic; font-weight: 500; color: var(--rosa); }
           <div class="garra-wrap"><div class="cabo"><div class="garra"><div class="cabeca"></div><span class="braco e"></span><span class="braco d"></span><span class="pega"></span></div></div></div>
         </div>`);
       const ctl = el('div', 'controles', '<button class="ctl" aria-label="Mover para a esquerda">◀</button><button class="ctl pegar">PEGAR</button><button class="ctl" aria-label="Mover para a direita">▶</button>');
-      const ins = el('p', 'instr', 'posiciona a garra em cima de uma pelúcia e aperta PEGAR');
+      const ins = el('p', 'instr', 'leva a garra até o ursinho 🧸 e aperta PEGAR');
       palco.append(m, ctl, ins);
       const vidro = m.querySelector('.vidro'), wrap = m.querySelector('.garra-wrap'), cabo = m.querySelector('.cabo'), garra = m.querySelector('.garra'), pega = m.querySelector('.pega');
       const [bEsq, bPegar, bDir] = ctl.querySelectorAll('.ctl');
@@ -788,8 +788,8 @@ h1 em { font-style: italic; font-weight: 500; color: var(--rosa); }
         garra.classList.add('fechada'); if (navigator.vibrate) navigator.vibrate(30); await wait(380);
         pega.textContent = alvo.textContent; alvo.remove();
         cabo.style.height = '26px'; await wait(1050);
-        if (tentativas < 3) {
-          // escorrega no meio do caminho
+        if (alvo !== ursinho) {
+          // outro bichinho: escorrega no meio do caminho
           const nx = Math.max(MIN + 40, x - 50);
           wrap.style.transition = 'left .7s ease-in-out'; pos(nx); await wait(380);
           garra.classList.remove('fechada');
@@ -799,7 +799,7 @@ h1 em { font-style: italic; font-weight: 500; color: var(--rosa); }
           vidro.appendChild(caiu); pelucias.push(caiu);
           await wait(30); caiu.style.bottom = '8px';
           await wait(500); wrap.style.transition = '';
-          ins.textContent = tentativas === 1 ? 'Escorregou! 😩 Tenta de novo' : 'Quaaase! Essa máquina é roubada… 😤 Mais uma!';
+          ins.textContent = tentativas === 1 ? 'Escorregou! 😩 O prêmio é o ursinho 🧸, tenta nele!' : 'Esse não! 😤 Mira no ursinho de lacinho 🧸🎀';
           travar(false); return;
         }
         // ganhou!
