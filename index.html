@@ -165,7 +165,7 @@ h1 em { font-style: italic; font-weight: 500; color: var(--rosa); }
 @keyframes sacode {
   0% { transform: scale(1); } 10% { transform: scale(1.12, .86) translateY(10px); } 22% { transform: scale(.9, 1.14) translateY(-34px) rotate(-12deg); }
   38% { transform: scale(1.04, .97) translateY(-10px) rotate(12deg); } 54% { transform: rotate(-8deg); } 70% { transform: rotate(5deg) scale(1.03); } 85% { transform: rotate(-2deg); } 100% { transform: none; } }
-.globo { position: absolute; left: 10px; top: 0; width: 240px; height: 240px; border-radius: 50%; overflow: hidden; background: url(fotos/n5.jpg) center 35%/cover;
+.globo { position: absolute; left: 10px; top: 0; width: 240px; height: 240px; border-radius: 50%; overflow: hidden; background: url(fotos/a6.jpg) 25% 69%/125% auto;
   box-shadow: 0 0 0 4px rgba(255,255,255,.8), 0 0 0 8px rgba(246,214,140,.5), 0 18px 34px rgba(43,29,26,.3); transition: box-shadow .6s; }
 .globo-cena.festa .globo { animation: brilhaGlobo 1.2s ease-in-out infinite; }
 @keyframes brilhaGlobo { 50% { box-shadow: 0 0 0 4px #fff, 0 0 0 10px #f6d68c, 0 0 50px 18px rgba(246,214,140,.85); } }
@@ -243,14 +243,35 @@ h1 em { font-style: italic; font-weight: 500; color: var(--rosa); }
 .canhoto:not(.solto) { animation: cutuca 1.4s ease-in-out infinite; }
 @keyframes cutuca { 0%,100% { transform: rotate(0); } 50% { transform: rotate(3deg); } }
 
-/* 19 · barata */
-.arena { position: relative; width: 100%; height: 330px; border-radius: 18px; overflow: hidden; background: repeating-linear-gradient(0deg, #efe2cb 0 38px, #e6d6b9 38px 40px); touch-action: manipulation; user-select: none; }
-.placar { display: flex; justify-content: space-between; width: 100%; font-weight: 800; margin-bottom: 8px; font-size: 1.05rem; }
-.barata { position: absolute; font-size: 44px; line-height: 1; cursor: pointer; animation: anda 1.2s linear forwards; }
-@keyframes anda { from { translate: 0 0; } to { translate: var(--dx) var(--dy); } }
-.barata.morta { animation: none; pointer-events: none; }
-.arena .inicio { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 20px; background: rgba(251,243,228,.85); }
-.arena .inicio p { font-weight: 700; margin-bottom: 6px; }
+/* 19 · pega-pelúcia */
+.maquina { width: 300px; padding: 10px 10px 14px; border-radius: 22px 22px 12px 12px; background: linear-gradient(180deg, #e8506a, #b3263a); box-shadow: 0 14px 30px rgba(122,26,40,.35), inset 0 3px 0 rgba(255,255,255,.25); }
+.letreiro { text-align: center; font-family: 'Fraunces', serif; font-weight: 800; color: #fff3cf; font-size: 1.15rem; letter-spacing: 2px; padding: 6px 0 9px; text-shadow: 0 0 10px rgba(255,214,140,.9); animation: neon 1.4s ease-in-out infinite; }
+@keyframes neon { 50% { text-shadow: 0 0 2px rgba(255,214,140,.4); opacity: .8; } }
+.vidro { position: relative; height: 280px; border-radius: 12px; overflow: hidden; background: linear-gradient(180deg, #fff1f5, #fbd6e1); box-shadow: inset 0 0 0 3px rgba(255,255,255,.7); }
+.vidro::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, transparent 20%, rgba(255,255,255,.45) 24%, transparent 30%, transparent 62%, rgba(255,255,255,.25) 65%, transparent 69%); }
+.trilho { position: absolute; left: 0; right: 0; top: 0; height: 10px; background: linear-gradient(#9a9aa6, #6d6d78); }
+.garra-wrap { position: absolute; top: 6px; left: 150px; width: 0; transition: left .45s ease-in-out; z-index: 3; }
+.cabo { position: absolute; left: -1.5px; top: 0; width: 3px; height: 26px; background: #6d6d78; transition: height 1s ease-in-out; }
+.garra { position: absolute; top: 100%; left: -22px; width: 44px; height: 42px; }
+.garra .cabeca { width: 30px; height: 14px; margin: 0 auto; border-radius: 6px; background: linear-gradient(#e4e4ea, #8d8d98); box-shadow: 0 2px 0 rgba(0,0,0,.2); position: relative; z-index: 2; }
+.garra .braco { position: absolute; top: 9px; width: 6px; height: 28px; border-radius: 3px; background: linear-gradient(90deg, #b9b9c4, #7d7d88); transform-origin: top center; transition: transform .35s; z-index: 2; }
+.garra .braco::after { content: ''; position: absolute; bottom: -2px; width: 10px; height: 6px; border-radius: 3px; background: #7d7d88; }
+.garra .braco.e { left: 8px; transform: rotate(30deg); } .garra .braco.e::after { left: 0; }
+.garra .braco.d { right: 8px; transform: rotate(-30deg); } .garra .braco.d::after { right: 0; }
+.garra.fechada .braco.e { transform: rotate(6deg); } .garra.fechada .braco.d { transform: rotate(-6deg); }
+.garra .pega { position: absolute; top: 18px; left: 50%; transform: translateX(-50%); font-size: 42px; line-height: 1; z-index: 1; }
+.pelucia { position: absolute; bottom: 8px; transform: translateX(-50%); font-size: 42px; line-height: 1; transition: bottom .55s cubic-bezier(.5,0,1,.6); }
+.pelucia.ursinho { font-size: 52px; }
+.pelucia.ursinho::after { content: '🎀'; position: absolute; top: -6px; right: -6px; font-size: 18px; }
+.saida { position: absolute; left: 6px; bottom: 0; width: 56px; height: 66px; border-radius: 8px 8px 0 0; background: rgba(43,29,26,.2); border: 2px dashed rgba(122,26,40,.4); border-bottom: 0; display: grid; place-items: end center; padding-bottom: 4px; font-size: .58rem; font-weight: 800; letter-spacing: 1px; color: var(--vinho); }
+.controles { display: flex; gap: 12px; justify-content: center; align-items: center; margin-top: 12px; }
+.ctl { width: 56px; height: 56px; border-radius: 50%; background: #2b1d1a; color: #fff; font-size: 1.4rem; box-shadow: 0 5px 0 #000; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.ctl:active, .ctl.on { transform: translateY(4px); box-shadow: 0 1px 0 #000; }
+.ctl.pegar { width: auto; padding: 0 22px; border-radius: 99px; background: var(--ouro2); color: var(--vinho); font-weight: 800; font-size: 1rem; box-shadow: 0 5px 0 #b07a1f; }
+.ctl:disabled { opacity: .5; }
+.ganhou { margin-top: 16px; text-align: center; animation: pendura .8s cubic-bezier(.3,1.6,.5,1); }
+.ganhou b { display: block; font-size: 96px; line-height: 1; filter: drop-shadow(0 8px 14px rgba(122,26,40,.3)); animation: pula 1.2s ease-in-out infinite; }
+.ganhou span { font-family: 'Fraunces', serif; font-weight: 800; font-size: 1.4rem; color: var(--vermelho); }
 
 /* 20 · luizoscopo */
 .astros { width: 170px; height: 170px; border-radius: 50%; position: relative; margin: 6px auto 0; background: radial-gradient(circle, #2b2150, #12122a); box-shadow: 0 0 0 4px var(--ouro), 0 10px 30px rgba(43,33,80,.4); display: grid; place-items: center; }
@@ -407,8 +428,8 @@ h1 em { font-style: italic; font-weight: 500; color: var(--rosa); }
     17: { sem: 'quinta', icone: '🧾', estilo: 'p1', titulo: 'Sua nota fiscal', sub: 'Fiz as contas de tudo que você me entrega. Aperta pra imprimir.', tipo: 'nota' },
     18: { sem: 'sexta', icone: '🍽️', estilo: 'p4', titulo: 'Mesa pra dois', sub: 'O chef preparou algo especial. Levanta a tampa.', tipo: 'reserva',
           gesto: 'Hoje a gente se vê! Escolhe o restaurante ou o cinema que você quer conhecer. Hoje à noite é por minha conta.' },
-    19: { sem: 'sábado', icone: '🪳', estilo: 'p5', titulo: 'Mata essa barata!', sub: 'Elas vão aparecer por 20 segundos. Mata o máximo que conseguir.', tipo: 'barata', larga: true,
-          gesto: 'Hoje a gente se vê. Prêmio do jogo: um abraço bem demorado, ao vivo. Não vale fugir.' },
+    19: { sem: 'sábado', icone: '🧸', estilo: 'p5', titulo: 'Pega-pelúcia', sub: 'Usa as setinhas pra mexer a garra e aperta PEGAR. As fichas são infinitas, mas a máquina é marrenta.', tipo: 'garra', larga: true,
+          gesto: 'Esse ursinho existe de verdade 🧸 Ele chega hoje, nas minhas mãos, junto com um abraço bem demorado.' },
     20: { sem: 'domingo', icone: '🔮', estilo: 'p3', titulo: 'Luizóscopo', sub: 'O único horóscopo do mundo feito só pra você.', tipo: 'astros' },
     21: { sem: 'segunda', icone: '🎟️', estilo: 'p1', titulo: 'Raspadinha', sub: 'Raspa com o dedo. Toda raspadinha aqui é premiada.', tipo: 'raspa',
           gesto: 'Vale qualquer coisa. Você escolhe o quê e quando, e eu cumpro. Sem prazo de validade.' },
@@ -713,45 +734,83 @@ h1 em { font-style: italic; font-weight: 500; color: var(--rosa); }
       });
     },
 
-    // ---- 19: mata a barata ----
-    barata(palco, d, fim) {
-      const placar = el('div', 'placar', '<span>🪳 <b id="pts">0</b></span><span>⏱ <b id="tmp">20</b>s</span>');
-      const arena = el('div', 'arena');
-      arena.innerHTML = `<div class="inicio"><div><p>Toca nas baratas antes que elas fujam!</p><button class="btn">Começar 🩴</button></div></div>`;
-      palco.append(placar, arena);
-      let pts = 0, rodando = false, timers = [];
-      fecharHooks.push(() => timers.forEach(clearInterval));
-      arena.querySelector('.btn').addEventListener('click', () => {
-        arena.querySelector('.inicio').remove(); rodando = true;
-        let t = 20;
-        const nasce = () => {
-          if (!rodando) return;
-          const b = el('span', 'barata', '🪳');
-          const W = arena.clientWidth - 50, H = arena.clientHeight - 50;
-          b.style.left = Math.random() * W + 'px'; b.style.top = Math.random() * H + 'px';
-          b.style.setProperty('--dx', (Math.random() * 80 - 40) + 'px'); b.style.setProperty('--dy', (Math.random() * 80 - 40) + 'px');
-          b.style.rotate = Math.floor(Math.random() * 360) + 'deg';
-          b.style.animationDuration = (0.9 + Math.random() * 0.6) + 's';
-          b.addEventListener('pointerdown', () => {
-            if (b.classList.contains('morta')) return;
-            b.classList.add('morta'); b.textContent = '💥'; pts++; $('#pts').textContent = pts;
-            if (navigator.vibrate) navigator.vibrate(25);
-            setTimeout(() => b.remove(), 300);
-          });
-          b.addEventListener('animationend', () => b.remove());
-          arena.appendChild(b);
-        };
-        timers.push(setInterval(nasce, 520));
-        timers.push(setInterval(() => {
-          t--; $('#tmp').textContent = t;
-          if (t <= 0) {
-            rodando = false; timers.forEach(clearInterval);
-            arena.querySelectorAll('.barata').forEach(b => b.remove());
-            const titulo = pts >= 20 ? 'Exterminadora oficial! 🏆' : pts >= 10 ? 'Nenhuma barata tá segura 🩴' : 'As baratas fugiram de medo de você 😂';
-            fim(`<span class="grande-txt">${titulo}</span>Você matou <b>${pts}</b> baratas.<br>Hoje a gente se vê… e eu tô de olho nesse sovaco aí. 🪳`);
-          }
-        }, 1000));
-        nasce();
+    // ---- 19: pega-pelúcia ----
+    garra(palco, d, fim) {
+      const m = el('div', 'maquina', `<div class="letreiro">✦ PEGA-PELÚCIA ✦</div>
+        <div class="vidro"><div class="trilho"></div><div class="saida">SAÍDA</div>
+          <div class="garra-wrap"><div class="cabo"><div class="garra"><div class="cabeca"></div><span class="braco e"></span><span class="braco d"></span><span class="pega"></span></div></div></div>
+        </div>`);
+      const ctl = el('div', 'controles', '<button class="ctl" aria-label="Mover para a esquerda">◀</button><button class="ctl pegar">PEGAR</button><button class="ctl" aria-label="Mover para a direita">▶</button>');
+      const ins = el('p', 'instr', 'posiciona a garra em cima de uma pelúcia e aperta PEGAR');
+      palco.append(m, ctl, ins);
+      const vidro = m.querySelector('.vidro'), wrap = m.querySelector('.garra-wrap'), cabo = m.querySelector('.cabo'), garra = m.querySelector('.garra'), pega = m.querySelector('.pega');
+      const [bEsq, bPegar, bDir] = ctl.querySelectorAll('.ctl');
+      const W = 280, H = 280, MIN = 40, MAX = W - 26, DESCE = H - 84;
+      const bichos = embaralha(['🐰', '🦄', '🐥', '🧸', '🐶', '🐱']);
+      const xs = [92, 132, 172, 212, 250, 112];
+      const pelucias = bichos.map((b, i) => {
+        const p = el('span', 'pelucia' + (b === '🧸' ? ' ursinho' : ''), b);
+        p.dataset.x = xs[i]; p.style.left = xs[i] + 'px'; if (i === 5) p.style.bottom = '46px';
+        vidro.appendChild(p); return p;
+      });
+      let x = 150, ocupado = false, tentativas = 0;
+      const pos = nx => { x = Math.max(MIN, Math.min(MAX, nx)); wrap.style.left = x + 'px'; };
+      // segurar o botão move continuamente
+      let mov;
+      const segura = (b, dir) => {
+        const para = () => { clearInterval(mov); b.classList.remove('on'); };
+        b.addEventListener('pointerdown', e => { if (ocupado) return; e.preventDefault(); b.classList.add('on'); wrap.style.transition = 'none'; pos(x + dir * 6); mov = setInterval(() => pos(x + dir * 5), 30); });
+        ['pointerup', 'pointerleave', 'pointercancel'].forEach(t => b.addEventListener(t, () => { para(); wrap.style.transition = ''; }));
+      };
+      segura(bEsq, -1); segura(bDir, 1);
+      fecharHooks.push(() => clearInterval(mov));
+
+      const maisPerto = () => {
+        let melhor = null, dist = 30;
+        pelucias.forEach(p => { if (!p.isConnected) return; const dd = Math.abs(+p.dataset.x - x); if (dd < dist) { dist = dd; melhor = p; } });
+        return melhor;
+      };
+      const travar = v => { ocupado = v; bEsq.disabled = bDir.disabled = bPegar.disabled = v; };
+
+      bPegar.addEventListener('click', async () => {
+        if (ocupado) return;
+        let alvo = maisPerto();
+        if (!alvo) { toast('Não tem pelúcia aí embaixo 😅 Mexe a garra'); return; }
+        travar(true); tentativas++;
+        const ursinho = pelucias.find(p => p.isConnected && p.classList.contains('ursinho'));
+        if (tentativas >= 3 && alvo !== ursinho) {
+          ins.textContent = 'ué… a garra tá com vontade própria 👀';
+          wrap.style.transition = 'left .9s ease-in-out'; pos(+ursinho.dataset.x); await wait(1000); wrap.style.transition = '';
+          alvo = ursinho;
+        }
+        const embaixo = alvo.style.bottom === '46px';
+        cabo.style.height = (DESCE - (embaixo ? 38 : 0)) + 'px'; await wait(1050);
+        garra.classList.add('fechada'); if (navigator.vibrate) navigator.vibrate(30); await wait(380);
+        pega.textContent = alvo.textContent; alvo.remove();
+        cabo.style.height = '26px'; await wait(1050);
+        if (tentativas < 3) {
+          // escorrega no meio do caminho
+          const nx = Math.max(MIN + 40, x - 50);
+          wrap.style.transition = 'left .7s ease-in-out'; pos(nx); await wait(380);
+          garra.classList.remove('fechada');
+          const caiu = el('span', 'pelucia' + (pega.textContent === '🧸' ? ' ursinho' : ''), pega.textContent);
+          pega.textContent = '';
+          caiu.dataset.x = x; caiu.style.left = x + 'px'; caiu.style.bottom = (H - 80) + 'px';
+          vidro.appendChild(caiu); pelucias.push(caiu);
+          await wait(30); caiu.style.bottom = '8px';
+          await wait(500); wrap.style.transition = '';
+          ins.textContent = tentativas === 1 ? 'Escorregou! 😩 Tenta de novo' : 'Quaaase! Essa máquina é roubada… 😤 Mais uma!';
+          travar(false); return;
+        }
+        // ganhou!
+        ins.textContent = 'ELA PEGOU! 😱';
+        wrap.style.transition = 'left 1s ease-in-out'; pos(MIN - 6); await wait(1050);
+        garra.classList.remove('fechada');
+        const vai = el('span', 'pelucia ursinho', '🧸'); vai.style.left = '34px'; vai.style.bottom = (H - 80) + 'px';
+        pega.textContent = ''; vidro.appendChild(vai); await wait(30); vai.style.bottom = '-70px';
+        await wait(700); vai.remove(); ins.remove(); ctl.remove();
+        palco.appendChild(el('div', 'ganhou', '<b>🧸</b><span>Você ganhou um ursinho!</span>'));
+        fim('<span class="grande-txt">Um ursinho fofo pra você 💗</span>E ele não é só de mentirinha…');
       });
     },
 
@@ -928,7 +987,7 @@ h1 em { font-style: italic; font-weight: 500; color: var(--rosa); }
           if (navigator.vibrate) navigator.vibrate(20);
           if (++n === vagas.length) {
             ins.remove();
-            setTimeout(() => { a.classList.add('acesa'); fim('<span class="grande-txt">Feliz véspera de Natal, meu amor 🌟</span>Cada bolinha dessa é um dia que eu guardo com carinho. Amanhã é a última porta, a grande. Dorme ansiosa. 😌'); }, 500);
+            setTimeout(() => { a.classList.add('acesa'); fim('<span class="grande-txt">Feliz véspera de Natal, meu amor 🌟</span>Ano que vem, a gente vai estar pendurando essas bolinhas de verdade, na nossa casa, na nossa árvore de Natal. 🏡🎄<br><br>Amanhã é a última porta, a grande. Dorme ansiosa. 😌'); }, 500);
           }
         });
         a.appendChild(v);
