@@ -149,23 +149,18 @@ h1 em { font-style: italic; font-weight: 500; color: var(--rosa); }
 .btn.sec { background: var(--verde); box-shadow: 0 4px 0 #123a2c; }
 .instr { font-size: .85rem; opacity: .65; margin-top: 10px; text-align: center; }
 
-/* 15 · bolhas */
-.bolhas { position: relative; width: 100%; height: 360px; border-radius: 18px; overflow: hidden; background: linear-gradient(180deg, #ffe3ea, #fff6e9); }
-.bolha {
-  position: absolute; width: 74px; height: 74px; border-radius: 50%;
-  background: radial-gradient(circle at 30% 28%, rgba(255,255,255,.95) 0 9%, rgba(255,255,255,.2) 10% 40%, rgba(242,138,160,.35) 70%, rgba(179,38,58,.4));
-  box-shadow: inset 0 0 0 2px rgba(255,255,255,.7), 0 4px 10px rgba(179,38,58,.15);
-  animation: boia 3.2s ease-in-out infinite; transition: transform .18s, opacity .18s;
-}
-.bolha.mega { width: 120px; height: 120px; left: calc(50% - 60px) !important; top: calc(50% - 60px) !important; display: grid; place-items: center; font-size: 2.4rem; animation: boia 1.6s ease-in-out infinite, surge .5s; }
-@keyframes surge { from { transform: scale(0); } }
-@keyframes boia { 0%,100% { translate: 0 0; } 50% { translate: 0 -12px; } }
-.bolha.pop { transform: scale(1.6); opacity: 0; pointer-events: none; }
-.voa { position: absolute; transform: translate(-50%, -50%); font-family: 'Caveat', cursive; font-size: 1.7rem; font-weight: 700; color: var(--vermelho); white-space: nowrap; pointer-events: none; animation: voa 1.9s ease-out forwards; }
-@keyframes voa { 0% { opacity: 0; scale: .6; } 15% { opacity: 1; scale: 1.1; } 100% { opacity: 0; translate: 0 -90px; } }
-.voa.barata { font-family: 'Fraunces', serif; font-weight: 800; font-size: 1.6rem; color: var(--tinta); animation-duration: 2.6s; }
-.chacoalha { animation: treme .5s 2; }
-
+/* 15 · globo de neve */
+.globo-wrap { position: relative; width: 260px; height: 330px; margin-top: 4px; cursor: pointer; user-select: none; }
+.globo-wrap.sacode { animation: sacode .7s ease-in-out; }
+@keyframes sacode { 15% { transform: rotate(-9deg) translateX(-6px); } 35% { transform: rotate(8deg) translateX(6px); } 55% { transform: rotate(-6deg) translateX(-4px); } 75% { transform: rotate(4deg); } }
+.globo { position: absolute; left: 10px; top: 0; width: 240px; height: 240px; border-radius: 50%; overflow: hidden; background: url(fotos/n1.jpg) center 30%/cover; box-shadow: 0 0 0 3px rgba(255,255,255,.7), 0 14px 30px rgba(43,29,26,.25); }
+.globo::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 32% 26%, rgba(255,255,255,.75) 0 6%, rgba(255,255,255,.12) 18%, transparent 40%), radial-gradient(circle at 50% 50%, transparent 58%, rgba(190,225,255,.35) 72%, rgba(255,255,255,.55)); pointer-events: none; }
+.globo canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.globo-base { position: absolute; left: 22px; right: 22px; top: 214px; height: 100px; clip-path: polygon(8% 0, 92% 0, 100% 100%, 0 100%); background: linear-gradient(180deg, #c8323f, #7a1a28); border-radius: 8px; box-shadow: inset 0 6px 0 rgba(255,255,255,.15); }
+.globo-base::before { content: ''; position: absolute; left: 0; right: 0; top: 14px; height: 6px; background: var(--ouro); }
+.placa { position: absolute; left: 50%; top: 254px; transform: translateX(-50%); min-width: 170px; padding: 6px 12px; border-radius: 6px; text-align: center; background: linear-gradient(135deg, #f6d68c, #d89f3f); color: var(--vinho); font-family: 'Caveat', cursive; font-weight: 700; font-size: 1.35rem; line-height: 1.1; white-space: nowrap; box-shadow: 0 2px 0 rgba(0,0,0,.25); }
+.placa.troca { animation: placa .45s cubic-bezier(.3,1.6,.5,1); }
+@keyframes placa { from { transform: translateX(-50%) scale(1.6); opacity: 0; } }
 /* 16 · biscoito */
 .biscoito { position: relative; width: 220px; height: 170px; margin: 10px auto 0; }
 .biscoito .meio { position: absolute; inset: 0; display: grid; place-items: center; font-size: 140px; line-height: 1; transition: transform .7s cubic-bezier(.3,1.4,.5,1), opacity .7s; cursor: pointer; user-select: none; }
@@ -375,12 +370,12 @@ h1 em { font-style: italic; font-weight: 500; color: var(--rosa); }
 
   // ============ OS 11 DIAS ============
   const DIAS = {
-    15: { sem: 'terça', icone: '🫧', estilo: 'p3', titulo: 'Estoura tudo', sub: 'Cada bolha esconde um jeito de eu te chamar. Toca nelas.', tipo: 'bolhas' },
+    15: { sem: 'terça', icone: '☃️', estilo: 'p3', titulo: 'Globo de neve', sub: 'Tem uma coisa linda aqui dentro. Chacoalha pra ver nevar.', tipo: 'globo' },
     16: { sem: 'quarta', icone: '🥠', estilo: 'p2', titulo: 'Biscoito da sorte', sub: 'Toca no biscoito até ele quebrar. A sorte de hoje é bem específica.', tipo: 'biscoito',
           gesto: 'Fica de olho: hoje chega um cookie aí pra você. 🍪 De verdade, não é só na tela.' },
     17: { sem: 'quinta', icone: '🧾', estilo: 'p1', titulo: 'Sua nota fiscal', sub: 'Fiz as contas de tudo que você me entrega. Aperta pra imprimir.', tipo: 'nota' },
-    18: { sem: 'sexta', icone: '🎬', estilo: 'p4', titulo: 'Sessão de hoje', sub: 'Chegou um ingresso pra você. Destaca o canhoto pra validar.', tipo: 'ingresso',
-          gesto: 'Hoje à noite: chamada de vídeo + filme ou série. Você escolhe o quê, eu só apareço (com a minha pipoca).' },
+    18: { sem: 'sexta', icone: '🍽️', estilo: 'p4', titulo: 'Mesa pra dois', sub: 'O chef preparou algo especial. Levanta a tampa.', tipo: 'reserva',
+          gesto: 'Hoje a gente se vê! Escolhe o restaurante ou o cinema que você quer conhecer. Hoje à noite é por minha conta.' },
     19: { sem: 'sábado', icone: '🪳', estilo: 'p5', titulo: 'Mata essa barata!', sub: 'Elas vão aparecer por 20 segundos. Mata o máximo que conseguir.', tipo: 'barata', larga: true,
           gesto: 'Hoje a gente se vê. Prêmio do jogo: um abraço bem demorado, ao vivo. Não vale fugir.' },
     20: { sem: 'domingo', icone: '🔮', estilo: 'p3', titulo: 'Luizóscopo', sub: 'O único horóscopo do mundo feito só pra você.', tipo: 'astros' },
@@ -388,8 +383,8 @@ h1 em { font-style: italic; font-weight: 500; color: var(--rosa); }
           gesto: 'Vale qualquer coisa. Você escolhe o quê e quando, e eu cumpro. Sem prazo de validade.' },
     22: { sem: 'terça', icone: '📚', estilo: 'p2', titulo: 'A estante', sub: 'Uma estante só com livros sobre você. Toca nos livros, tem um especial.', tipo: 'estante',
           gesto: 'Escolhe um livro que você quer muito. Eu compro e mando entregar aí.' },
-    23: { sem: 'quarta', icone: '🍽️', estilo: 'p4', titulo: 'Mesa pra dois', sub: 'O chef preparou algo especial. Levanta a tampa.', tipo: 'reserva',
-          gesto: 'Um encontro no lugar que você escolher, por minha conta. Você escolhe o lugar, eu faço a reserva.' },
+    23: { sem: 'quarta', icone: '🎬', estilo: 'p4', titulo: 'Sessão de hoje', sub: 'Chegou um ingresso pra você. Destaca o canhoto pra validar.', tipo: 'ingresso',
+          gesto: 'Hoje à noite: chamada de vídeo + filme ou série. Você escolhe o quê, eu só apareço (com a minha pipoca).' },
     24: { sem: 'quinta', icone: '🎄', estilo: 'p5', titulo: 'Monta a árvore', sub: 'Véspera de Natal! Toca nos círculos pra pendurar as bolinhas.', tipo: 'arvore' },
     25: { sem: 'sexta', icone: '🚗', estilo: 'grande', titulo: 'Feliz Natal, meu amor', sub: 'A última porta. Essa é a grande.', tipo: 'passagem', grande: true,
           gesto: 'Em 05/03/2027 a gente faz 5 anos. E vai comemorar pegando a estrada, pra onde você escolher. Eu cuido de todo o resto.' },
@@ -504,38 +499,74 @@ h1 em { font-style: italic; font-weight: 500; color: var(--rosa); }
   const embaralha = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(v => v[1]);
 
   const TIPOS = {
-    // ---- 15: bolhas de apelidos ----
-    bolhas(palco, d, fim) {
-      const apelidos = ['pigzinha 🐷', 'meu amor,<br>minha vida,<br>minha privada entupida 🚽', 'linda', 'minha Luiza', 'gatinha', 'princesa', 'minha leitora favorita', 'dona do meu coração', 'neném'];
-      const caixa = el('div', 'bolhas'); palco.appendChild(caixa);
-      const vagas = embaralha([...Array(12).keys()]).slice(0, apelidos.length);
-      let restam = apelidos.length;
-      apelidos.forEach((ap, i) => {
-        const b = el('button', 'bolha'); b.setAttribute('aria-label', 'bolha');
-        const c = vagas[i] % 3, r = Math.floor(vagas[i] / 3);
-        b.style.left = `calc(${c * 33.3 + 3 + Math.random() * 8}% )`;
-        b.style.top = `${r * 82 + 14 + Math.random() * 14}px`;
-        b.style.animationDelay = `${-Math.random() * 3}s`;
-        b.addEventListener('click', () => {
-          b.classList.add('pop');
-          const v = el('span', 'voa', ap);
-          v.style.left = (b.offsetLeft + 37) + 'px'; v.style.top = (b.offsetTop + 37) + 'px';
-          caixa.appendChild(v); setTimeout(() => v.remove(), 2000);
-          if (--restam === 0) setTimeout(chefao, 900);
-        });
-        caixa.appendChild(b);
+    // ---- 15: globo de neve ----
+    globo(palco, d, fim) {
+      const w = el('div', 'globo-wrap', '<div class="globo"><canvas></canvas></div><div class="globo-base"></div><div class="placa">chacoalha ❄️</div>');
+      w.setAttribute('role', 'button'); w.setAttribute('aria-label', 'Chacoalhar o globo de neve');
+      palco.appendChild(w);
+      const ins = el('p', 'instr', 'toca no globo (ou chacoalha o celular) 📱'); palco.appendChild(ins);
+      const placa = w.querySelector('.placa');
+      const cv = w.querySelector('canvas'), ctx = cv.getContext('2d');
+      const dpr = window.devicePixelRatio || 1, S = 240;
+      cv.width = S * dpr; cv.height = S * dpr; ctx.scale(dpr, dpr);
+      const R = S / 2;
+      const dentro = (x, y) => (x - R) ** 2 + (y - R) ** 2 < (R - 6) ** 2;
+      const chao = x => R + Math.sqrt(Math.max(0, (R - 8) ** 2 - (x - R) ** 2));
+      const flocos = Array.from({ length: 140 }, () => {
+        const x = 20 + Math.random() * (S - 40);
+        return { x, y: chao(x) - Math.random() * 6, vx: 0, vy: 0, r: Math.random() * 1.8 + 1.2 };
       });
-      function chefao() {
-        const m = el('button', 'bolha mega', '❓'); m.setAttribute('aria-label', 'bolha misteriosa');
-        caixa.appendChild(m);
-        toast('Opa… apareceu uma bolha gigante 👀');
-        m.addEventListener('click', () => {
-          m.classList.add('pop');
-          const v = el('span', 'voa barata', 'MATA ESSA BARATA! 🪳'); v.style.left = '50%'; v.style.top = '50%';
-          caixa.appendChild(v); caixa.classList.add('chacoalha');
-          setTimeout(() => fim(`<span class="grande-txt">Bom dia, pigzinha 💗</span>Começou! São 11 portinhas, uma por dia, até o Natal. Cada uma com uma bobeirinha pra te fazer sorrir, e algumas com surpresas de verdade. Volta amanhã!`), 1400);
+      let vivo = true;
+      fecharHooks.push(() => { vivo = false; removeEventListener('devicemotion', mexeu); });
+      (function loop() {
+        if (!vivo) return;
+        ctx.clearRect(0, 0, S, S); ctx.fillStyle = '#fff';
+        flocos.forEach(f => {
+          f.vy = Math.min(f.vy + 0.025, 0.9); f.vx *= 0.97; f.vx += (Math.random() - .5) * 0.06;
+          f.x += f.vx; f.y += f.vy;
+          const c = chao(f.x);
+          if (f.y > c) { f.y = c; f.vy = 0; f.vx *= 0.5; }
+          if (!dentro(f.x, f.y) && f.y < R) { f.x += (R - f.x) * 0.05; f.y += (R - f.y) * 0.05; f.vx *= -0.5; }
+          f.x = Math.min(S - 12, Math.max(12, f.x));
+          ctx.globalAlpha = .9; ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill();
         });
+        requestAnimationFrame(loop);
+      })();
+
+      const frases = ['meu amor,', 'minha vida,', 'minha privada entupida 🚽'];
+      let n = 0, ultimo = 0, pediu = false;
+      function sacode() {
+        const agora = Date.now(); if (agora - ultimo < 900) return; ultimo = agora;
+        w.classList.remove('sacode'); void w.offsetWidth; w.classList.add('sacode');
+        if (navigator.vibrate) navigator.vibrate([30, 40, 30]);
+        flocos.forEach(f => { f.vy = -(2 + Math.random() * 4.5); f.vx = (Math.random() - .5) * 5; });
+        if (n < frases.length) {
+          placa.textContent = frases[n++]; placa.classList.remove('troca'); void placa.offsetWidth; placa.classList.add('troca');
+          if (n === 1) ins.textContent = 'de novo! 👀';
+          if (n === 2) ins.textContent = 'mais uma vez…';
+          if (n === frases.length) {
+            ins.remove();
+            setTimeout(() => {
+              placa.textContent = 'a mulher mais linda do mundo'; placa.classList.remove('troca'); void placa.offsetWidth; placa.classList.add('troca');
+              fim('<span class="grande-txt">Bom dia, meu amor 💗</span>Começou! São 11 portinhas, uma por dia, até o Natal. Cada uma com uma bobeirinha pra te fazer sorrir, e algumas com surpresas de verdade. Volta amanhã!');
+            }, 1800);
+          }
+        }
       }
+      function mexeu(e) {
+        const a = e.accelerationIncludingGravity; if (!a) return;
+        const m = Math.abs(a.x || 0) + Math.abs(a.y || 0) + Math.abs(a.z || 0);
+        if (m > 32) sacode();
+      }
+      w.addEventListener('click', () => {
+        if (!pediu && window.DeviceMotionEvent) {
+          pediu = true;
+          if (typeof DeviceMotionEvent.requestPermission === 'function') {
+            DeviceMotionEvent.requestPermission().then(r => { if (r === 'granted') addEventListener('devicemotion', mexeu); }).catch(() => {});
+          } else addEventListener('devicemotion', mexeu);
+        }
+        sacode();
+      });
     },
 
     // ---- 16: biscoito da sorte ----
@@ -802,13 +833,13 @@ h1 em { font-style: italic; font-weight: 500; color: var(--rosa); }
                 <small>Lugar</small><b></b>
                 <small>Mesa / poltronas</small><b>para dois (lado a lado)</b>
                 <small>Quem paga</small><b>ele, óbvio</b>
-                <small>Data</small><b>você escolhe</b>`);
+                <small>Quando</small><b>hoje à noite</b>`);
               card.querySelectorAll('b')[0].textContent = lugar;
               palco.appendChild(card);
               const bt = el('a', 'btn', 'Mandar a reserva pra ele 💌'); bt.target = '_blank';
               bt.href = zap(`Reserva do calendário! ${tipo === 'cinema' ? '🍿' : '🍝'} Quero conhecer: ${lugar}`);
               palco.appendChild(bt);
-              fim('<span class="grande-txt">Reserva feita 🥂</span>Escolhe o dia e me manda. Eu me arrumo, te busco e o resto é por minha conta.');
+              fim('<span class="grande-txt">Reserva feita 🥂</span>Me manda que hoje à noite eu te busco. O resto é por minha conta.');
             });
           }));
         }, 700);
