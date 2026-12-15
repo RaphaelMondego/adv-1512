@@ -126,12 +126,14 @@ h1 em { font-style: italic; font-weight: 500; color: var(--rosa); }
 .sheet { position: fixed; inset: 0; z-index: 50; background: rgba(6,10,14,.72); backdrop-filter: blur(4px); display: flex; align-items: flex-end; justify-content: center; animation: fadein .3s; }
 @keyframes fadein { from { opacity: 0; } }
 .sheet-card {
-  width: 100%; max-width: 480px; max-height: 94vh; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain;
-  background: var(--creme); color: var(--tinta); border-radius: 24px 24px 0 0; padding: 22px 18px calc(28px + env(safe-area-inset-bottom));
+  width: 100%; max-width: 480px; max-height: 90vh; max-height: 90dvh; display: flex; flex-direction: column; overflow: hidden; isolation: isolate;
+  background: var(--creme); color: var(--tinta); border-radius: 24px 24px 0 0;
   position: relative; animation: sobe .45s cubic-bezier(.2,1.1,.4,1);
 }
+.sheet-corpo { flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+  padding: 22px 18px calc(28px + env(safe-area-inset-bottom)); position: relative; z-index: 0; }
 @keyframes sobe { from { transform: translateY(100%); } }
-.fechar { position: absolute; top: 12px; right: 12px; width: 38px; height: 38px; border-radius: 50%; background: rgba(0,0,0,.07); font-size: 1.1rem; }
+.fechar { position: absolute; top: 10px; right: 10px; z-index: 40; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #fff; color: var(--tinta); font-size: 1.15rem; font-weight: 800; box-shadow: 0 3px 12px rgba(0,0,0,.25); -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 .sheet-dia { font-family: 'Caveat', cursive; font-size: 1.35rem; color: var(--vermelho); }
 .sheet-titulo { font-family: 'Fraunces', serif; font-size: 1.65rem; line-height: 1.1; margin: 2px 40px 6px 0; }
 .sheet-sub { font-size: .95rem; opacity: .75; margin-bottom: 16px; }
@@ -388,12 +390,14 @@ h1 em { font-style: italic; font-weight: 500; color: var(--rosa); }
 <div class="sheet" id="sheet" hidden>
   <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="sheet-titulo">
     <button class="fechar" id="fechar" aria-label="Fechar">✕</button>
+    <div class="sheet-corpo" id="sheet-corpo">
     <p class="sheet-dia" id="sheet-dia"></p>
     <h2 class="sheet-titulo" id="sheet-titulo"></h2>
     <p class="sheet-sub" id="sheet-sub"></p>
     <div class="palco" id="palco"></div>
     <div class="final" id="final" hidden></div>
     <div class="gesto" id="gesto" hidden><span>🎁 o mimo de verdade de hoje</span><p id="gesto-txt"></p></div>
+    </div>
   </div>
 </div>
 
@@ -526,7 +530,7 @@ h1 em { font-style: italic; font-weight: 500; color: var(--rosa); }
     palco.innerHTML = ''; final.hidden = true; final.innerHTML = ''; gesto.hidden = true;
     $('#gesto-txt').textContent = dia.gesto || '';
     sheet.hidden = false; document.body.style.overflow = 'hidden';
-    $('.sheet-card').scrollTop = 0;
+    $('#sheet-corpo').scrollTop = 0;
     const feito = estado.feitas.includes(d);
     if (feito && dia.gesto) gesto.hidden = false;
     requestAnimationFrame(() => TIPOS[dia.tipo](palco, d, (html, festa = true) => concluir(d, html, festa)));
