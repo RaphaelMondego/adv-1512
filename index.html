@@ -415,6 +415,14 @@ h1 em { font-style: italic; font-weight: 500; color: var(--rosa); }
   const ESPIAR = params.has('espiar');
   const CHAVE = 'advento-luiza-2026' + (ESPIAR ? '-teste' : '');
 
+  // Avisos no celular dele (app ntfy, canal abaixo). Não manda nada no modo espiar.
+  const AVISO = 'https://ntfy.sh/advento-lu-d4ad9a34c822';
+  function avisar(msg, tags = 'gift') {
+    if (ESPIAR) return;
+    try { fetch(`${AVISO}?title=${encodeURIComponent('Calendário da Luiza')}&tags=${tags}`, { method: 'POST', body: msg, keepalive: true }).catch(() => {}); } catch (e) {}
+  }
+  avisar('👀 Ela abriu o site do calendário', 'eyes');
+
   const $ = s => document.querySelector(s);
   const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
   const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -532,13 +540,14 @@ h1 em { font-style: italic; font-weight: 500; color: var(--rosa); }
     sheet.hidden = false; document.body.style.overflow = 'hidden';
     $('#sheet-corpo').scrollTop = 0;
     const feito = estado.feitas.includes(d);
+    avisar(`🚪 Abriu a porta ${d} (${dia.titulo})${feito ? ' de novo' : ''}`, 'door');
     if (feito && dia.gesto) gesto.hidden = false;
     requestAnimationFrame(() => TIPOS[dia.tipo](palco, d, (html, festa = true) => concluir(d, html, festa)));
   }
   function concluir(d, html, festa) {
     if (html) { final.innerHTML = html; final.hidden = false; }
     if (DIAS[d].gesto) gesto.hidden = false;
-    if (!estado.feitas.includes(d)) { estado.feitas.push(d); salvar(); }
+    if (!estado.feitas.includes(d)) { estado.feitas.push(d); salvar(); avisar(`✅ Concluiu a porta ${d} (${DIAS[d].titulo})`, 'tada'); }
     if (festa) confete();
     setTimeout(() => (final.hidden ? gesto : final).scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 300);
   }
